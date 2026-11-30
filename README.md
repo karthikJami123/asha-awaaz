@@ -17,7 +17,19 @@
 └── README.md
 ```
 
-## Setup
+## Quick Start with Docker (One Command)
+
+Start the entire application with one command:
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000** in your browser. The app starts and is immediately usable (including full Demo mode) without requiring any secret keys.
+
+---
+
+## Manual Local Setup
 
 ### 1. Configure Environment Variables
 

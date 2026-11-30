@@ -389,6 +389,19 @@ export default function App() {
         })
 
         if (!res.ok) {
+          if (res.status === 500) {
+            const errData = await res.json().catch(() => ({}))
+            if (errData && errData.detail && String(errData.detail).includes('GEMINI_API_KEY')) {
+              const msg =
+                lang === 'te'
+                  ? 'API కీ కాన్ఫిగర్ చేయబడలేదు. దయచేసి GEMINI_API_KEY ని సెట్ చేయండి లేదా డెమో మోడ్ ఉపయోగించండి.'
+                  : 'API key is not set. Please add GEMINI_API_KEY or use Demo mode.'
+              showBanner('error', msg)
+              speakText(msg, lang)
+              setIsProcessing(false)
+              return
+            }
+          }
           throw new Error(`HTTP ${res.status}`)
         }
 
