@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
